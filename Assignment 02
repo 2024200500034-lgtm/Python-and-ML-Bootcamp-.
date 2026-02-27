@@ -1,0 +1,207 @@
+#Question 1
+class Car:
+def __init__(self, brand, model, year, speed=0):
+self.brand = brand
+self.model = model
+self.year = year
+self.speed = speed
+
+def accelerate(self, amount):
+self.speed += amount
+print(f"{self.model} accelerated by {amount}. Current speed: {self.speed}")
+
+def brake(self, amount):
+self.speed = max(0, self.speed - amount)
+print(f"{self.model} braked by {amount}. Current speed: {self.speed}")
+
+def display_info(self):
+print(f"Car: {self.year} {self.brand} {self.model} & Speed: {self.speed} km/h")
+
+
+car1 = Car("BMW", "M4 Competition", 2023)
+car2 = Car("Audi", "RS7", 2025)
+
+car1.accelerate(60)
+car1.brake(15)
+car1.display_info()
+
+car2.accelerate(120)
+car2.brake(30)
+car2.display_info()
+
+
+
+#Question 2
+class BankAccount:
+def __init__(self, account_holder, account_number, balance=0):
+self.account_holder = account_holder
+self.account_number = account_number
+self.balance = balance
+self.history = []
+
+def deposit(self, amount):
+self.balance += amount
+self.history.append(f"Deposited: ${amount}")
+print(f"Deposited ${amount} to {self.account_holder}'s account.")
+
+def withdraw(self, amount):
+if amount > self.balance:
+print(f"Error: Insufficient balance for {self.account_holder}!")
+else:
+self.balance -= amount
+self.history.append(f"Withdrew: ${amount}")
+print(f"Withdrew ${amount} from {self.account_holder}'s account.")
+
+def get_balance(self):
+print(f"Current Balance for {self.account_holder}: ${self.balance}")
+
+def transaction_history(self):
+print(f"--- Transaction History for {self.account_number} ---")
+for transaction in self.history:
+print(transaction)
+
+
+acc1 = BankAccount("Nabil", "201")
+acc1.deposit(2000)
+acc1.withdraw(750)
+acc1.withdraw(300)
+acc1.get_balance()
+acc1.transaction_history()
+
+acc2 = BankAccount("Ariean", "202")
+acc2.deposit(1500)
+acc2.withdraw(400)
+acc2.deposit(250)
+acc2.get_balance()
+acc2.transaction_history()
+
+
+
+
+#Question 3
+class Book:
+def __init__(self, title, author, isbn):
+self.title = title
+self.author = author
+self.isbn = isbn
+self.is_available = True
+
+
+class Library:
+def __init__(self, name):
+self.name = name
+self.books = []
+
+def add_book(self, book):
+self.books.append(book)
+
+def borrow_book(self, isbn):
+for book in self.books:
+if book.isbn == isbn and book.is_available:
+book.is_available = False
+print(f"You borrowed '{book.title}'")
+return
+print("Book not available.")
+
+def return_book(self, isbn):
+for book in self.books:
+if book.isbn == isbn:
+book.is_available = True
+print(f"You returned '{book.title}'")
+return
+
+def show_available_books(self):
+print(f"--- Available Books in {self.name} ---")
+for book in self.books:
+if book.is_available:
+print(f"{book.title} by {book.author} (ISBN: {book.isbn})")
+
+
+lib = Library("Digital Knowledge Hub")
+b1 = Book("Artificial Intelligence Basics", "Stuart Russell", "101")
+b2 = Book("Python Programming Mastery", "Mark Lutz", "102")
+b3 = Book("Data Structures and Algorithms", "Thomas Cormen", "103")
+b4 = Book("Machine Learning Guide", "Andrew Ng", "104")
+
+for b in [b1, b2, b3, b4]:
+lib.add_book(b)
+
+lib.borrow_book("101")
+lib.borrow_book("102")
+lib.return_book("101")
+lib.show_available_books()
+
+
+
+
+#Question 4
+class Employee:
+total_employees = 0
+
+def __init__(self, name, employee_id, department, salary):
+self.name = name
+self.employee_id = employee_id
+self.department = department
+self.salary = salary
+Employee.total_employees += 1
+
+def give_raise(self, percent):
+self.salary += self.salary * (percent / 100)
+
+def give_cut(self, percent):
+self.salary -= self.salary * (percent / 100)
+
+def details(self):
+print(f"ID: {self.employee_id} | Name: {self.name} | Dept: {self.department} | Salary: ${self.salary:.2f}")
+
+
+e1 = Employee("MD. Rifat Ariean Nabil", "EMP01", "Software Engineering", 60000)
+e2 = Employee("Tanvir Hasan", "EMP02", "Finance", 48000)
+e3 = Employee("Sabbir Ahmed", "EMP03", "Marketing", 42000)
+
+e1.give_raise(12)
+e2.give_raise(8)
+
+print(f"Total Employees Created: {Employee.total_employees}")
+Employee.details(e1)
+Employee.details(e2)
+Employee.details(e3)
+
+
+
+
+#Question 5
+class ShoppingCart:
+def __init__(self, customer_name):
+self.customer_name = customer_name
+self.items = []
+
+def add_item(self, name, price, quantity):
+self.items.append({"name": name, "price": price, "quantity": quantity})
+
+def remove_item(self, name):
+self.items = [item for item in self.items if item['name'] != name]
+
+def total_price(self):
+return sum(item['price'] * item['quantity'] for item in self.items)
+
+def show_cart(self):
+print(f"--- {self.customer_name}'s Cart ---")
+for item in self.items:
+print(f"{item['name']} - ${item['price']} x {item['quantity']}")
+print(f"Total: ${self.total_price()}")
+
+
+cart1 = ShoppingCart("Rifat")
+cart1.add_item("Gaming Keyboard", 1200, 1)
+cart1.add_item("Wireless Headset", 2500, 1)
+cart1.add_item("Graphics Card", 15000, 1)
+cart1.remove_item("Wireless Headset")
+cart1.show_cart()
+
+cart2 = ShoppingCart("Nabil")
+cart2.add_item("Smartphone", 20000, 1)
+cart2.add_item("Power Bank", 1500, 2)
+cart2.add_item("USB Cable", 300, 3)
+cart2.remove_item("USB Cable")
+cart2.show_cart()
